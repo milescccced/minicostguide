@@ -12,10 +12,8 @@ const SETTINGS = {
 
   // Your details
   siteName:     "Mini Cost Guide",           // working name, change it if you like
-  // Every order button uses one link, always with this referral code.
-  // freeMonthLink adds the free month and is used until teslaOfferEnds. Then referralLink takes over.
-  referralLink:  "https://starlink.com?referral=RC-DF-18679395-34239-15",
-  freeMonthLink: "https://starlink.com/roam?promoCode=6a577c9c-e8e4-472f-9491-528fff4a474d&referral=RC-DF-18679395-34239-15",
+  // The only order link on the site. It carries the free month and the referral code.
+  referralLink: "https://starlink.com/roam?promoCode=6a577c9c-e8e4-472f-9491-528fff4a474d&referral=RC-DF-18679395-34239-15",
 
   // Left in [brackets], these two stay hidden on the page
   runBy:        "[MY NAME OR BUSINESS]",
@@ -512,11 +510,10 @@ footer a { overflow-wrap: anywhere; }
   };
 
   const ready = link => /^https:\/\//i.test(link);
-  for (const name of ["referralLink", "freeMonthLink"])
-    if (!ready(S[name])) console.warn(`SETTINGS.${name} is not set, so its order buttons do nothing yet.`);
+  if (!ready(S.referralLink)) console.warn("SETTINGS.referralLink is not set, so the order buttons do nothing yet.");
 
   const orderButton = () => {
-    const link = offers().tesla ? S.freeMonthLink : S.referralLink;
+    const link = S.referralLink;
     return `
     <a class="btn" rel="sponsored nofollow noopener" ${ready(link) ? `href="${esc(link)}" target="_blank"` : 'role="link" aria-disabled="true"'}>
       View the offer on Starlink.com${ICONS.out}<span class="sr">(opens in a new tab)</span></a>
