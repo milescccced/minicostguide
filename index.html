@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<script>
+/* =====================================================================
+   SETTINGS: the only block you need to edit.
+   Every price, total, date, step and link on the page is built from here.
+   ===================================================================== */
+const SETTINGS = {
+
+  // Your details
+  siteName:     "Mini Cost Guide",           // working name, change it if you like
+  referralLink: "https://starlink.com?referral=RC-DF-18679395-34239-15",
+
+  // Same referral code, with the Tesla Holiday Offer added. Used until teslaOfferEnds.
+  teslaLink:    "https://starlink.com/roam?promoCode=6a577c9c-e8e4-472f-9491-528fff4a474d&referral=RC-DF-18679395-34239-15",
+  // Left in [brackets], these two stay hidden on the page
+  runBy:        "[MY NAME OR BUSINESS]",
+  contactEmail: "[MY EMAIL]",
+
+  // Change this date whenever you check or edit the numbers (YYYY-MM-DD)
+  lastUpdated:  "2026-12-25",
+
+  // Prices in U.S. dollars, before tax
+  mini:          99,
+  shipping:      20,
+  roam100:       55,    // Roam 100GB, per month
+  roamUnlimited: 175,   // Roam Unlimited, per month
+  reward:        150,
+
+  // Last day of each offer (YYYY-MM-DD). The day after, the offer leaves the
+  // page and the math. If an offer is extended, move its date forward.
+  // Leave a date blank ("") to remove that offer now.
+  rewardEnds:     "2026-12-26",
+  teslaOfferEnds: "2026-12-31",
+  timeZone:       "America/Los_Angeles"
+
+};
+</script>
+
+<title>Starlink Mini cost: two-month comparison for U.S. buyers</title>
+<meta name="description" content="What a Starlink Mini costs U.S. buyers over two months, with order steps, who qualifies and what can raise the total.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05080B">
+
+<!-- Social preview. These sites need a full link, so change it if the address changes. -->
+<meta property="og:image" content="https://milescccced.github.io/minicostguide/social-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Illustration of a flat satellite dish on snow under a green night sky, with the words: Starlink Mini, the full two-month cost">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Starlink Mini: the full two-month cost">
+<meta property="og:description" content="An independent cost comparison for U.S. buyers, with order steps and conditions.">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none' stroke='%2338B07F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 7l16-3-4 16-17 3z'/%3E%3Cpath d='M20 20l5 8M9 28h18'/%3E%3C/svg%3E">
+
+<style>
+:root {
+  color-scheme: dark;
+  --bg: #05080B;
+  --panel: #0C1419;
+  --ink: #F3F7F8;
+  --text: #CED8DC;
+  --muted: #95A6AE;
+  --line: rgba(255, 255, 255, .11);
+  --control: rgba(255, 255, 255, .36);
+  --accent: #7FE0B2;
+  --accent-hover: #A9F2CF;
+  --warm: #FFC480;
+  --gap: 24px;
+}
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 17px/1.6 Inter, "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  overflow-x: clip;
+}
+h1, h2, h3, p, ol, ul, dl, dd, figure { margin: 0; padding: 0; }
+h1, h2, h3 {
+  color: var(--ink); text-wrap: balance;
+  font-family: Inter, "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+h1 { font-weight: 600; font-size: clamp(35px, 5.2vw, 64px); line-height: 1.02; letter-spacing: -0.035em; }
+h1 span { display: inline-block; }
+h1 span span { white-space: nowrap; }
+h2 { font-weight: 600; font-size: clamp(29px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.026em; }
+h3 { font-weight: 600; font-size: 20px; line-height: 1.35; letter-spacing: -0.01em; }
+strong { font-weight: 600; color: var(--ink); }
+a { color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent-hover); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+svg { display: block; flex: none; }
+[hidden] { display: none !important; }
+
+.icon {
+  width: 20px; height: 20px;
+  fill: none; stroke: currentColor; stroke-width: 1.5;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.sr {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+.small { font-size: 15px; line-height: 1.55; color: var(--muted); }
+.muted { color: var(--muted); }
+
+/* 12-column grid, 1120px maximum */
+.wrap { width: min(1120px, 100% - 48px); margin-inline: auto; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.c3 { grid-column: span 3; }
+.c4 { grid-column: span 4; }
+.c8 { grid-column: span 8; }
+.glass {
+  background: var(--panel) linear-gradient(180deg, #101B21, #0A1116);
+  border: 1px solid var(--line); border-radius: 18px; padding: 32px;
+}
+
+/* Notice line and header */
+.skip { position: absolute; left: 24px; top: -80px; background: var(--ink); color: #05080B; padding: 8px 12px; z-index: 5; border-radius: 6px; }
+.skip:focus { top: 8px; }
+.independent { background: #0A1115; border-bottom: 1px solid var(--line); text-align: center; font-size: 14px; line-height: 1.5; color: var(--text); padding: 7px 20px; }
+header { position: sticky; top: 0; z-index: 4; background: #05080B; border-bottom: 1px solid var(--line); }
+@supports (backdrop-filter: blur(1px)) { header { background: rgba(5, 8, 11, .82); backdrop-filter: blur(14px); } }
+header .wrap {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  column-gap: 32px; min-height: 66px;
+}
+.name { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; }
+.name .icon { width: 25px; height: 25px; color: var(--accent); }
+.name:hover { color: var(--accent); }
+nav { display: flex; gap: 26px; margin-inline: -4px; }
+nav a { color: var(--text); text-decoration: none; font-size: 16px; padding: 10px 4px; }
+nav a:hover { color: var(--accent); }
+
+/* Opening scene */
+#intro { position: relative; isolation: isolate; overflow: hidden; background: #060D12; }
+#sky, #lights { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; }
+#lights { z-index: -2; }
+#intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(4, 8, 11, .84) 0, rgba(4, 8, 11, .62) 42%, rgba(4, 8, 11, 0) 70%); }
+#intro::after { content: ""; position: absolute; inset: auto 0 0; height: 84px; z-index: -1; background: linear-gradient(180deg, rgba(5, 8, 11, 0), var(--bg)); }
+#intro .wrap { min-height: min(740px, 100svh - 100px); padding-block: 56px 158px; display: flex; flex-direction: column; justify-content: center; position: relative; }
+.lead { max-width: 690px; }
+#summary { margin-top: 24px; font-size: 21px; line-height: 1.5; color: #E2EAEC; max-width: 29em; }
+#hero-cta { margin-top: 28px; }
+.meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 24px; }
+#intro .small { color: #B7C5CB; }
+.dish { position: absolute; right: 0; bottom: 104px; width: clamp(280px, 33vw, 420px); z-index: -1; }
+
+/* Fact strip, laid over the foot of the scene */
+#facts { position: relative; z-index: 1; margin-top: -84px; row-gap: 28px; padding: 26px 32px 28px; align-items: start; }
+#facts dt { font-size: 15px; color: var(--muted); }
+#facts dd { font-size: 27px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; margin-top: 4px; color: var(--ink); }
+#facts dd + dd { font-size: 15px; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--muted); }
+
+/* Sections */
+section { padding-block: 104px; }
+#intro { padding-block: 0; }
+#steps, #faq { border-top: 1px solid var(--line); }
+#who { background: #080D11; border-block: 1px solid var(--line); }
+
+/* Cost table. Column edges match the panel's grid. */
+#cost-panel { margin-top: 44px; display: grid; gap: 24px; }
+.sheet { overflow-x: clip; }
+.notice { border: 1px solid var(--control); border-radius: 12px; padding: 14px 18px; margin-top: 32px; color: var(--ink); }
+table { width: calc(100% + var(--gap)); border-collapse: collapse; table-layout: fixed; }
+th, td { padding: 15px var(--gap) 15px 0; text-align: left; vertical-align: baseline; font-weight: 400; border-bottom: 1px solid var(--line); }
+tbody th, .val { color: var(--ink); }
+.val.muted { color: var(--muted); }
+thead th { font-weight: 600; text-align: right; color: var(--ink); font-size: 19px; }
+thead th, thead td { border-bottom-color: var(--control); padding-top: 0; }
+.cell { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
+.cell .val { margin-left: auto; text-align: right; white-space: nowrap; }
+.cell .small { white-space: nowrap; }
+.total th, .total td { font-weight: 600; border-top: 1px solid var(--control); border-bottom: 0; padding-block: 20px 8px; }
+.total .val { font-size: 34px; line-height: 1.2; letter-spacing: -0.025em; color: var(--accent); }
+.total .small { font-weight: 400; }
+.actions { margin-top: 20px; padding-top: 28px; border-top: 1px solid var(--line); row-gap: 32px; }
+.actions div > p + * { margin-top: 12px; }
+
+/* Running total chart */
+.running { row-gap: 40px; }
+.running h3 + p { margin-top: 10px; }
+.plot { position: relative; height: 210px; margin-top: 12px; border-bottom: 1px solid var(--control); }
+.plot svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.plot path { fill: none; stroke: #C9D5DA; stroke-width: 2; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.plot path.last { stroke: var(--accent); stroke-width: 2.500; }
+.plot path.area { stroke: none; fill: url(#fade); }
+.plot path.area.last { fill: url(#fade-last); }
+.plot span { position: absolute; transform: translate(-50%, -6px); font-size: 16px; line-height: 1.3; color: var(--ink); }
+.plot span.end { font-weight: 600; }
+.points { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: 10px; text-align: center; font-size: 14px; line-height: 1.45; }
+.points i { display: block; font-style: normal; color: var(--muted); }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 54px; padding: 12px 26px; border-radius: 999px;
+  background: var(--accent); color: #05140D; font-weight: 600; text-decoration: none;
+  transition: background-color .15s;
+}
+.btn:hover { background: var(--accent-hover); color: #05140D; }
+.btn:focus-visible { border-radius: 999px; }
+.btn .icon { width: 18px; height: 18px; stroke-width: 1.900; }
+.under { margin-top: 10px !important; }
+.textlink { display: inline-flex; align-items: center; min-height: 54px; }
+
+/* Steps */
+.panel { counter-reset: step; }
+.panel h3 + ol { margin-top: 24px; }
+.panel ol + h3 { margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--line); }
+.panel ol { list-style: none; }
+.panel li {
+  counter-increment: step; position: relative;
+  display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 20px; padding-bottom: 28px;
+}
+.panel li::before {
+  content: counter(step); width: 40px; height: 40px; border-radius: 50%;
+  background: #12241F; border: 1px solid rgba(127, 224, 178, .55);
+  display: grid; place-items: center; color: var(--accent); font-weight: 600; line-height: 1;
+}
+.panel li:not(:last-child)::after { content: ""; position: absolute; left: 20px; top: 48px; bottom: 8px; border-left: 1px solid var(--line); }
+.panel li strong { display: block; padding-top: 7px; font-size: 18px; line-height: 1.45; }
+.panel li:last-child { padding-bottom: 0; }
+.do { margin: 18px 0 4px; }
+
+/* Who qualifies */
+.list { list-style: none; }
+.list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 14px; }
+.list .icon { margin-top: 3px; color: var(--accent); }
+#who h2 { grid-column: 1 / -1; margin-bottom: 40px; }
+#who .glass { grid-column: span 6; }
+.checks { margin-top: 18px; }
+.checks li { padding-block: 14px; border-top: 1px solid var(--line); }
+#who .small { margin-top: 14px; }
+
+/* What can cost you the reward */
+#risks h2 { grid-column: 1 / -1; margin-bottom: 40px; }
+.cards { grid-column: 1 / -1; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
+.cards li { padding: 26px; }
+.cards .icon { width: 26px; height: 26px; color: var(--warm); margin-bottom: 18px; }
+.cards strong { display: block; font-size: 18px; line-height: 1.4; margin-bottom: 6px; }
+
+/* Questions */
+details { border-bottom: 1px solid var(--line); }
+details:first-child { border-top: 1px solid var(--line); }
+summary {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding-block: 21px; font-weight: 600; font-size: 18px; color: var(--ink); cursor: pointer; list-style: none;
+}
+summary::-webkit-details-marker { display: none; }
+summary:hover, summary .icon { color: var(--accent); }
+details[open] .bar { display: none; }
+details p { padding: 0 44px 26px 0; max-width: 40em; }
+
+/* Closing band: the horizon from orbit */
+#order {
+  position: relative; overflow: hidden; text-align: center; padding-block: 104px 190px;
+  background:
+    radial-gradient(1100px 90px at 50% 100%, rgba(127, 224, 178, .20), transparent 72%),
+    linear-gradient(180deg, var(--bg), #07131A);
+}
+#order::after {
+  content: ""; position: absolute; left: 50%; top: calc(100% - 118px); width: max(1900px, 170vw); aspect-ratio: 1; transform: translateX(-50%);
+  border-radius: 50%; background: #04090C; border-top: 2px solid #9FEBC9; box-shadow: 0 -14px 60px rgba(127, 224, 178, .34), inset 0 26px 70px rgba(92, 178, 178, .22);
+}
+#order p { max-width: 34em; margin: 16px auto 30px; }
+#order .small { margin: 10px auto 0 !important; }
+
+/* Disclosure and footer */
+#disclosure { background: #04090C; padding-block: 72px; }
+footer { background: #04090C; border-top: 1px solid var(--line); padding-block: 56px 64px; }
+footer .grid { row-gap: 32px; }
+footer h2 { font-size: 16px; letter-spacing: 0; margin-bottom: 8px; }
+footer a { overflow-wrap: anywhere; }
+
+@media (min-width: 760px) {
+  #steps h2, #faq h2, #disclosure h2 { position: sticky; top: 108px; align-self: start; }
+}
+@media (max-width: 960px) {
+  footer .c3 { grid-column: span 6; }
+  .running > * { grid-column: 1 / -1; }
+  .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cell { flex-direction: column-reverse; align-items: flex-end; }
+  .cell .small { text-align: right; white-space: normal; }
+  .actions > .c4:first-child { grid-column: 1 / -1; }
+  .actions > .c4 { grid-column: span 6; }
+}
+@media (max-width: 759px) {
+  html { scroll-padding-top: 16px; }
+  header { position: static; }
+  .wrap { width: calc(100% - 40px); }
+  .c4, .c8, .running > .c4, .actions > .c4, #who .glass { grid-column: 1 / -1; }
+  section { padding-block: 72px; }
+  .glass { padding: 22px 20px; border-radius: 16px; }
+  #intro::before { background: linear-gradient(180deg, rgba(4, 8, 11, .62) 0, rgba(4, 8, 11, .62) 56%, rgba(4, 8, 11, 0) 78%); }
+  #intro .wrap { min-height: 0; padding-block: 48px 372px; }
+  #summary { font-size: 19px; }
+  .dish { right: 4px; bottom: 92px; width: 236px; }
+  #facts { margin-top: -62px; padding: 22px 20px; }
+  #facts .c3 { grid-column: span 6; }
+  #facts dd { font-size: 23px; }
+  h2 + *, .c4 + .c8 { margin-top: 24px; }
+  #who h2, #risks h2 { margin-bottom: 4px; }
+  #who .glass + .glass { margin-top: 20px; }
+  .cards { margin-top: 24px; }
+
+  table { width: 100%; }
+  col:first-child { width: 42%; }
+  th, td { padding-right: 0; }
+  .running { row-gap: 20px; }
+  .btn { width: 100%; }
+}
+@media (max-width: 600px) { .cards { grid-template-columns: minmax(0, 1fr); gap: 14px; } .cards li { padding: 22px 20px; } }
+@media (max-width: 520px) {
+  header .wrap { padding-block: 6px 2px; }
+  nav { width: 100%; justify-content: space-between; gap: 6px; }
+  footer .c3 { grid-column: 1 / -1; }
+  .panel li { column-gap: 14px; }
+  .btn { padding-inline: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<p class="independent">Independent guide. Not affiliated with Starlink, SpaceX or Tesla.</p>
+
+<header>
+  <div class="wrap">
+    <a class="name" href="#main">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.500 20 3l-3.200 11.500L4 16.300zM15 15l3.500 6M7 21h13"/></svg>
+      <span data-site></span>
+    </a>
+    <nav aria-label="Page sections">
+      <a href="#cost">Cost</a>
+      <a href="#steps">Steps</a>
+      <a href="#who" id="nav-who">Rules</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact" id="nav-contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1" style="outline: 0">
+
+  <section id="intro">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <canvas id="lights" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="lead">
+        <h1>Starlink Mini: <span>the full <span>two-month</span> cost</span></h1>
+        <p id="summary"></p>
+        <div id="hero-cta"></div>
+        <div class="meta small">
+          <p>Last updated <time id="updated"></time></p>
+          <p><a href="#disclosure">Read our disclosure</a></p>
+        </div>
+        <noscript><p class="notice">This page needs JavaScript to keep its prices and offer dates current.</p></noscript>
+      </div>
+      <svg class="dish" viewBox="4 56 432 284" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="d-face" x1=".1" y1="0" x2=".75" y2="1"><stop stop-color="#F7FBFB"/><stop offset=".5" stop-color="#DCE7E8"/><stop offset="1" stop-color="#9DB3B8"/></linearGradient>
+          <linearGradient id="d-glow" x1="1" y1="0" x2=".3" y2=".7"><stop stop-color="#7FE0B2" stop-opacity=".5"/><stop offset="1" stop-color="#7FE0B2" stop-opacity="0"/></linearGradient>
+          <linearGradient id="d-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8FA5AB"/><stop offset="1" stop-color="#42565D"/></linearGradient>
+          <linearGradient id="d-leg" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4C6168"/><stop offset=".6" stop-color="#A9BCC1"/><stop offset="1" stop-color="#5C7178"/></linearGradient>
+          <radialGradient id="d-shade"><stop stop-color="#02070A" stop-opacity=".72"/><stop offset="1" stop-color="#02070A" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="222" cy="316" rx="212" ry="22" fill="url(#d-shade)"/>
+        <path d="M304 128 366 305q4 7 11 4t4-10L320 122z" fill="url(#d-leg)"/>
+        <rect x="346" y="308" width="58" height="6" rx="3" fill="#7F959B"/>
+        <rect width="246" height="228" rx="19" transform="matrix(.96 -.07 -.26 .95 113 92)" fill="url(#d-side)"/>
+        <rect width="246" height="228" rx="19" transform="matrix(.96 -.07 -.26 .95 99 83)" fill="url(#d-face)"/>
+        <rect width="246" height="228" rx="19" transform="matrix(.96 -.07 -.26 .95 99 83)" fill="url(#d-glow)"/>
+        <rect x=".8" y=".8" width="244.400" height="226.400" rx="18" transform="matrix(.96 -.07 -.26 .95 99 83)" stroke="#fff" stroke-opacity=".75" stroke-width="1.400"/>
+        <rect x="12" y="12" width="222" height="204" rx="11" transform="matrix(.96 -.07 -.26 .95 99 83)" stroke="#6F868D" stroke-opacity=".45" stroke-width="1.200"/>
+      </svg>
+    </div>
+  </section>
+
+  <div class="wrap"><dl class="grid glass" id="facts" aria-label="At a glance"></dl></div>
+
+  <section id="cost" aria-labelledby="cost-h">
+    <div class="wrap">
+      <div class="grid">
+        <h2 id="cost-h" class="c4"></h2>
+        <p class="c8" id="cost-note"></p>
+      </div>
+      <p class="notice" id="ended" hidden>Check the current offer on the order page.</p>
+      <div id="cost-panel"></div>
+    </div>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-h">
+    <div class="wrap grid">
+      <h2 id="steps-h" class="c4"></h2>
+      <div class="c8">
+        <div id="step-panels"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="who" aria-labelledby="who-h">
+    <div class="wrap grid">
+      <h2 id="who-h">Who qualifies</h2>
+      <div class="glass" id="who-reward"></div>
+      <div class="glass" id="who-tesla"></div>
+    </div>
+  </section>
+
+  <section id="risks" aria-labelledby="risks-h">
+    <div class="wrap grid">
+      <h2 id="risks-h"></h2>
+      <ul class="cards" id="risk-list"></ul>
+    </div>
+  </section>
+
+  <section id="faq" aria-labelledby="faq-h">
+    <div class="wrap grid">
+      <h2 id="faq-h" class="c4">Frequently asked questions</h2>
+      <div class="c8" id="faq-list"></div>
+    </div>
+  </section>
+
+  <section id="order" aria-labelledby="order-h">
+    <div class="wrap">
+      <h2 id="order-h">Check the total, then order</h2>
+      <p id="order-text"></p>
+      <div id="order-cta"></div>
+    </div>
+  </section>
+
+  <section id="disclosure" aria-labelledby="disc-h">
+    <div class="wrap grid">
+      <h2 id="disc-h" class="c4">Disclosure</h2>
+      <p class="c8" id="disc-text"></p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap grid small">
+    <div class="c3">
+      <h2>About</h2>
+      <p><span data-site></span> <span id="run-by"></span>compares the two-month cost of one product for U.S. buyers.</p>
+    </div>
+    <div class="c3" id="contact" tabindex="-1" style="outline: 0">
+      <h2>Contact</h2>
+      <p>Questions and corrections:<br><a id="email"></a></p>
+    </div>
+    <div class="c3">
+      <h2>Disclosure</h2>
+      <p>Independent site. Not affiliated with or endorsed by Starlink, SpaceX or Tesla. Product names are used only to identify the products discussed.</p>
+    </div>
+    <div class="c3">
+      <h2>Privacy</h2>
+      <p>This page sets no cookies, runs no analytics and collects no personal data. The company that hosts it may keep standard server logs.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+  const S = SETTINGS;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+  const usd = n => (n < 0 ? "\u2212$" : "$") + Math.abs(n).toLocaleString("en-US");
+  const longDate = iso => new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { dateStyle: "long", timeZone: "UTC" });
+
+  const icon = paths => `<svg class="icon" viewBox="0 0 20 20" aria-hidden="true">${paths}</svg>`;
+  const ICONS = {
+    out:      icon('<path d="M6 14 14 6M7.500 6H14v6.500"/>'),
+    toggle:   icon('<path d="M4 10h12"/><path class="bar" d="M10 4v12"/>'),
+    check:    icon('<path d="m4 10.500 4 4 8-9"/>'),
+    calendar: icon('<rect x="3" y="4" width="14" height="13" rx="2"/><path d="M3 8.500h14M7 2.500v3M13 2.500v3M8 11l4 3.500M12 11l-4 3.500"/>'),
+    invoice:  icon('<path d="M5 2.500h10v15l-2.500-1.600-2.500 1.600-2.500-1.600L5 17.500zM8 6.500h4M8 10h4"/>'),
+    pause:    icon('<circle cx="10" cy="10" r="7.200"/><path d="M8.200 7.300v5.400M11.800 7.300v5.400"/>'),
+    card:     icon('<rect x="2.500" y="4.500" width="15" height="11" rx="2"/><path d="M2.500 8.500h15M5.500 12.500h3"/>'),
+    shield:   icon('<path d="M10 2.500 16.500 5v5c0 3.800-2.700 6.300-6.500 7.500C6.200 16.300 3.500 13.800 3.500 10V5zM10 7v3.500M10 13.300v.1"/>'),
+    people:   icon('<circle cx="8" cy="7" r="3"/><path d="M2.500 16.500c.5-3 2.700-4.500 5.500-4.500s5 1.500 5.500 4.500M13 4.200a3 3 0 0 1 0 5.600M15.300 12.700c1.300.7 2 2 2.200 3.800"/>')
+  };
+
+  const ready = link => /^https:\/\//i.test(link);
+  for (const name of ["referralLink", "teslaLink"])
+    if (!ready(S[name])) console.warn(`SETTINGS.${name} is not set, so its order buttons do nothing yet.`);
+
+  const orderButton = forTesla => {
+    const link = forTesla ? S.teslaLink : S.referralLink;
+    return `
+    <a class="btn" rel="sponsored nofollow noopener" ${ready(link) ? `href="${esc(link)}" target="_blank"` : 'role="link" aria-disabled="true"'}>
+      View the offer on Starlink.com${ICONS.out}<span class="sr">(opens in a new tab)</span></a>
+    <p class="small under">We earn a reward if you order through this link.</p>`;
+  };
+
+  /* ---------- Which offers are still open ---------- */
+
+  function today() {
+    // On your own computer only, add ?date=2027-01-01 to the address to preview another day.
+    const local = location.protocol === "file:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
+    const test = local && new URLSearchParams(location.search).get("date");
+    if (test) return test;
+    const p = {};
+    new Intl.DateTimeFormat("en-US", { timeZone: S.timeZone, year: "numeric", month: "2-digit", day: "2-digit" })
+      .formatToParts(new Date()).forEach(x => p[x.type] = x.value);
+    return `${p.year}-${p.month}-${p.day}`;
+  }
+  const offers = () => ({ reward: today() <= S.rewardEnds, tesla: today() <= S.teslaOfferEnds });
+
+  let shown = "";
+
+  /* ---------- Build the page ---------- */
+
+  function render() {
+    const { reward, tesla } = offers();
+    const key = `${reward}|${tesla}`;
+    if (key === shown) return;
+    shown = key;
+
+    // The math
+    const back = usd(S.reward);
+    const due = S.mini + S.shipping;
+    const plan = (id, label, first) => {
+      const points = [
+        { name: "Checkout", change: due },
+        { name: "Month one", change: first },
+        { name: "Month two", change: S.roam100 },
+        reward && { name: "Reward", change: -S.reward }
+      ].filter(Boolean);
+      let sum = 0;
+      points.forEach(p => p.sum = sum += p.change);
+      return { id, label, first, points, total: sum };
+    };
+    const N = plan("other", reward ? "New customers" : "All buyers", S.roam100);
+    const T = plan("tesla", reward ? "New customers" : "With the Tesla Holiday Offer", 0);
+    const cols = [tesla ? T : N];
+    const total = usd(cols[0].total);
+
+    const TERMS = '<a href="https://starlink.com/support/article/35695274-fd04-4e61-7688-26d7698c1252" target="_blank" rel="noopener">See Starlink\u2019s offer terms<span class="sr"> (opens in a new tab)</span></a>.';
+
+    /* Intro */
+    $("summary").textContent = `A Starlink Mini${tesla ? ", car adapter" : ""} and two months of service come to ${total} before tax${reward ? " for new Starlink customers" : ""}. ` + (reward
+      ? `That figure counts a ${back} reward that is paid later, not at checkout.`
+      : "This page shows how that figure is built and how to place the order.");
+
+    const mainOrder = orderButton(tesla);
+    $("hero-cta").innerHTML = mainOrder;
+    $("order-text").textContent = `At checkout it should be ${usd(due)} before tax, ${tesla ? "with the car adapter shown as free" : "without a paid adapter"}.`;
+    $("order-cta").innerHTML = mainOrder;
+
+    $("facts").innerHTML = [
+      ["Final cost", usd(cols[0].total), "After two months, before tax"],
+      ["Due at checkout", usd(due), "Mini and shipping, before tax"],
+      ["Monthly service", usd(S.roam100), tesla ? "Roam 100GB, from month two" : "Roam 100GB"],
+      reward ? ["Reward", back, "New customers, after two full billing months"] : ["Mini", usd(S.mini), "One-time payment"]
+    ].map(([k, v, note]) => `<div class="c3"><dt>${k}</dt><dd>${v}</dd><dd>${note}</dd></div>`).join("");
+
+    /* What it costs */
+    $("cost-h").textContent = reward ? "What the Starlink Mini deal costs" : "What the Starlink Mini costs";
+    $("cost-note").textContent = reward
+      ? `New Starlink customers who order through a referral link can get ${back} back after two full billing months. ${tesla ? "With the free month and free car adapter from the Tesla Holiday Offer, the" : "The"} Mini plus two months of service then comes to ${total}.`
+      : "These are the costs of the Mini plus two months of service, in U.S. dollars.";
+    $("ended").hidden = reward && tesla;
+
+    // Rows: [label, column => [value, note, muted], row class]
+    const rows = [
+      ["Starlink Mini", () => [usd(S.mini)]],
+      ["Shipping", () => [usd(S.shipping)]],
+      ["Car adapter", c => c === T ? ["Free", "With Roam Unlimited"] : ["Not included", "", true]],
+      ["Month 1", c => c === T ? ["Free", "Roam Unlimited"] : [usd(c.first), "Roam 100GB"]],
+      ["Month 2", () => [usd(S.roam100), "Roam 100GB"]],
+      reward && ["Cash back", () => [usd(-S.reward), "Paid later"]],
+      ["Final cost", c => [usd(c.total), ""], "total"]
+    ].filter(Boolean);
+
+    const table = `
+      <table>
+        <caption class="sr">Two-month cost of a Starlink Mini in U.S. dollars before tax, by type of buyer</caption>
+        <colgroup><col>${cols.map(c => `<col data-col="${c.id}">`).join("")}</colgroup>
+        <thead><tr><td class="muted">U.S. prices before tax</td>${cols.map(c => `<th scope="col" data-col="${c.id}">${c.label}</th>`).join("")}</tr></thead>
+        <tbody>${rows.map(([label, cell, cls = ""]) => `
+          <tr class="${cls}"><th scope="row">${label}</th>${cols.map(c => {
+            const [val, note, muted] = cell(c);
+            return `<td data-col="${c.id}"><div class="cell">${note ? `<span class="small">${note}</span>` : ""}<span class="val${muted ? " muted" : ""}">${val}</span></div></td>`;
+          }).join("")}</tr>`).join("")}
+        </tbody>
+      </table>`;
+
+    const actions = `
+      <div class="grid actions">
+        <p class="c4 small">${tesla ? `The ${total} includes the car adapter. The free month and adapter come from the Tesla Holiday Offer. ${TERMS}` : `The ${total} does not include the optional car adapter.`} Prices were checked on ${longDate(S.lastUpdated)}, and can change.</p>
+        ${cols.map(c => `
+          <div class="c4" data-col="${c.id}">
+            <p>Due at checkout: <strong>${usd(due)}</strong></p>
+            ${orderButton(c === T)}
+          </div>`).join("")}
+      </div>`;
+
+    // Chart: what the buyer has paid in total at each point, on one shared scale
+    const top = Math.max(...cols.flatMap(c => c.points.map(p => p.sum)));
+    const y = n => 100 - (n / top) * 84;
+    const chart = c => {
+      const p = c.points, last = p.length - 1;
+      const area = (d, from, to) => `${d}H${to}V100H${from}Z`;
+      const path = pts => pts.map(([pt, i], k) => `${k ? "V" : `M${i} `}${y(pt.sum)}H${i + 1}`).join("");
+      const all = p.map((pt, i) => [pt, i]);
+      const spoken = p.map(pt => `${usd(pt.sum)} after ${pt.name.toLowerCase()}`).join(", ");
+      return `
+        <figure class="c8" data-col="${c.id}">
+          <figcaption><strong>${c.label}</strong></figcaption>
+          <div role="img" aria-label="Running total, ${c.label}: ${spoken}.">
+            <div class="plot">
+              <svg viewBox="0 0 ${p.length} 100" preserveAspectRatio="none">
+                <path class="area" d="${area(path(reward ? all.slice(0, -1) : all), 0, reward ? last : last + 1)}"/>
+                ${reward ? `<path class="area last" d="M${last} ${y(p[last].sum)}H${last + 1}V100H${last}Z"/>` : ""}
+                <path d="${path(reward ? all.slice(0, -1) : all)}"/>
+                ${reward ? `<path class="last" d="M${last} ${y(p[last - 1].sum)}V${y(p[last].sum)}H${last + 1}"/>` : ""}
+              </svg>
+              ${p.map((pt, i) => `<span class="${i === last ? "end" : ""}" style="left:${(i + .5) / p.length * 100}%;bottom:${100 - y(pt.sum)}%">${usd(pt.sum)}</span>`).join("")}
+            </div>
+            <div class="points">${p.map(pt => `<div>${pt.name}<i>${pt.change > 0 ? "+" : ""}${usd(pt.change)}</i></div>`).join("")}</div>
+          </div>
+        </figure>`;
+    };
+    const running = `
+      <div class="glass">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+          <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#C9D5DA" stop-opacity=".20"/><stop offset="1" stop-color="#C9D5DA" stop-opacity=".02"/></linearGradient>
+          <linearGradient id="fade-last" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7FE0B2" stop-opacity=".34"/><stop offset="1" stop-color="#7FE0B2" stop-opacity=".04"/></linearGradient>
+        </defs></svg>
+      <div class="grid running">
+        <div class="c4">
+          <h3>What you have paid at each point</h3>
+          <p class="small">Running total before tax. ${reward ? `You pay ${usd(Math.max(...cols[0].points.map(p => p.sum)))} before the ${back} comes back.` : "Service is billed after checkout."}</p>
+        </div>
+        ${cols.map(chart).join("")}
+      </div></div>`;
+
+    $("cost-panel").innerHTML = `<div class="glass"><div class="sheet">${table}</div>${actions}</div>` + running;
+
+    /* How to order. Steps: [lead, text, extra] */
+    $("steps-h").textContent = reward ? `How to order and get your ${back}` : "How to order";
+    const missed = "If it isn\u2019t there, try the link in a private browsing window.";
+    const ordering = c => [
+      c === T
+        ? ["Open Starlink with our link.", `${reward ? `Look for the ${back} message. ${missed} Then choose` : "Choose"} Get Started under On the Go.`, `<div class="do">${orderButton(true)}</div>`]
+        : ["Open Starlink with our referral link.", `${reward ? `Look for the ${back} message. ${missed} Then choose` : "Check the current offer on the order page, then choose"} Get Started under On the Go.`, `<div class="do">${orderButton()}</div>`],
+      c === T
+        ? ["Check the offers, then pick One-Time Payment.", `Make sure the page shows the Tesla Holiday Offer${reward ? ` and the ${back} message. The ${total} total needs both` : ""}.`]
+        : ["Pick One-Time Payment.", `You pay ${usd(S.mini)} for the Mini today instead of monthly installments.`],
+      c === T
+        ? ["Choose Roam Unlimited and tick Car Adapter.", `The adapter is only free with Unlimited. If you don\u2019t need it, choose Roam 100GB and skip step ${reward ? 6 : 5}.`]
+        : ["Choose Roam 100GB.", `It costs ${usd(S.roam100)} a month.`],
+      ["Check the total before you pay.", `It should be ${usd(due)} before tax${c === T ? ", with the car adapter shown as free" : ""}.`]
+    ];
+    const afterwards = c => [
+      reward && ["Choose cash right after you order.", `Sign in at starlink.com, go to Referrals, then Reward Method, and select Cash. You need to set up a Stripe account and link your bank. Otherwise the ${back} comes as service credit.`],
+      c === T && ["Switch to Roam 100GB before the free month ends.", `Month two is then ${usd(S.roam100)}. If you don\u2019t switch, it costs ${usd(S.roamUnlimited)}.`],
+      reward && [`Keep your service active for two full billing cycles.`, `You need both to get the ${back}, and Standby Mode does not count. You can cancel after that.`]
+    ].filter(Boolean);
+    const list = (steps, start) => `<ol start="${start}">${steps.map(([lead, text, extra = ""]) => `<li><div><strong>${lead}</strong><p>${text}</p>${extra}</div></li>`).join("")}</ol>`;
+    $("step-panels").innerHTML = cols.map(c => `
+      <div class="panel glass" id="panel-${c.id}">
+        <h3>When you order</h3>${list(ordering(c), 1)}
+        ${afterwards(c).length ? `<h3>After you order</h3>${list(afterwards(c), 5)}` : ""}
+      </div>`).join("");
+
+    /* Who qualifies */
+    const checks = items => `<ul class="list checks">${items.map(t => `<li>${ICONS.check}<span>${t}</span></li>`).join("")}</ul>`;
+    $("who").hidden = $("nav-who").hidden = !(reward || tesla);
+    $("who-reward").hidden = !reward;
+    $("who-reward").innerHTML = reward ? `<h3>For the ${back}</h3>` + checks([
+      "You are a new Starlink customer.",
+      "You order through a referral link.",
+      `You order by ${longDate(S.rewardEnds)}, when the referral offer is scheduled to end.`,
+      "You keep your service active for two full billing cycles. Standby Mode does not count."
+    ]) : "";
+    $("who-tesla").hidden = !tesla;
+    $("who-tesla").innerHTML = tesla ? "<h3>For the free month and free car adapter</h3>" + checks([
+      `You order by ${longDate(S.teslaOfferEnds)}, or before supplies run out.`,
+      "You choose Roam Unlimited if you want the free adapter. The free month works on any Roam plan.",
+      "You order one Mini. The limit is one per customer."
+    ]) + `<p class="small">${TERMS}</p>` : "";
+
+    /* What can cost you the reward */
+    $("risks").hidden = !reward;
+    $("risks-h").textContent = "What can raise your total";
+    $("risk-list").innerHTML = [
+      [ICONS.calendar, "Canceling too soon.", `The ${back} needs two full billing cycles of active service.`],
+      [ICONS.pause, "Switching to Standby Mode.", "It does not count toward the two billing cycles."],
+      [ICONS.card, "Skipping the cash setup.", `Without Stripe and a linked bank, the ${back} comes as service credit instead of cash.`],
+      [ICONS.people, "Not being new to Starlink.", `The ${back} is only for new customers.`],
+      tesla && [ICONS.invoice, "Missing the plan switch.", `If you stay on Roam Unlimited after the free month, month two costs ${usd(S.roamUnlimited)} instead of ${usd(S.roam100)}.`],
+      tesla && [ICONS.shield, "Picking the adapter on another plan.", "It is only free when you choose Roam Unlimited."]
+    ].filter(Boolean).map(([i, lead, text]) => `<li class="glass">${i}<p><strong>${lead}</strong> ${text}</p></li>`).join("");
+
+    /* Questions: the first five that apply today */
+    $("faq-list").innerHTML = [
+      reward && [`Is the ${back} taken off at checkout?`,
+        `No. You pay ${usd(due)} before tax at checkout. The ${back} comes after two full billing cycles, as cash if you chose it or as service credit if you didn\u2019t.`],
+      tesla && ["Do I have to take the car adapter?",
+        "No. Without it you can start on Roam 100GB, and there is no plan to switch later. The free month works on any Roam plan."],
+      tesla && ["Why is the car adapter not showing as free?",
+        "Check that you opened our link and selected Roam Unlimited. If it still shows a price, try the link in a private browsing window."],
+      ["Can I cancel after two months?",
+        `Yes, and you keep the Mini.${reward ? ` For the ${back}, wait until two full billing cycles have passed.` : ""}`],
+      ["Do I need a Starlink account before I order?",
+        `No. You create one when you order${reward ? ", then sign in to it to choose your reward method" : ""}.`],
+      ["Do I have to use your link?",
+        `No. You can buy a Starlink Mini without it.${reward ? ` The ${back} does need a referral link.` : ""} We earn a reward if you use ours.`],
+      ["What do these figures leave out?",
+        "Sales tax, optional accessories and any service after month two. Check the total on the order page before paying."],
+      ["Is a reward or discount available now?", "Check the current offer on the order page."]
+    ].filter(Boolean).slice(0, 5).map(([q, a]) => `<details><summary>${q}${ICONS.toggle}</summary><p>${a}</p></details>`).join("");
+
+    /* Disclosure */
+    $("disc-text").textContent = `We earn a reward from Starlink when you order through our link${reward ? " and meet the rules above" : ""}. We are a Starlink customer sharing a referral link. We are not an employee, agent or partner of Starlink or SpaceX. Prices, offers and rules can change or end at any time, so check starlink.com before you order.`;
+
+  }
+
+  /* ---------- Your details ---------- */
+
+  document.querySelectorAll("[data-site]").forEach(el => el.textContent = S.siteName);
+  if (!S.runBy.startsWith("[")) $("run-by").textContent = `is run by ${S.runBy}. It `;
+  const hasEmail = S.contactEmail.includes("@");
+  $("contact").hidden = $("nav-contact").hidden = !hasEmail;
+  if (hasEmail) {
+    $("email").textContent = S.contactEmail;
+    $("email").href = "mailto:" + S.contactEmail;
+  }
+  if (!S.siteName.startsWith("[")) document.title += " | " + S.siteName;
+  $("updated").dateTime = S.lastUpdated;
+  $("updated").textContent = longDate(S.lastUpdated);
+
+  render();
+  // If the page is left open past an end date, update it when the reader returns
+  document.addEventListener("visibilitychange", () => document.hidden || render());
+}
+</script>
+<script>
+/* The opening scene: an original drawing made in code, so there are no image files to load. */
+{
+  const hero = document.getElementById("intro");
+  const sky = document.getElementById("sky");
+  const lights = document.getElementById("lights");
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  let w = 0, h = 0, scale = 1, horizon = 0, twinkles = [];
+
+  const random = seed => () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+  const fade = (c, x0, y0, x1, y1, stops) => { const g = c.createLinearGradient(x0, y0, x1, y1); stops.forEach(([at, color]) => g.addColorStop(at, color)); return g; };
+
+  // A natural ridge line by midpoint displacement
+  function ridge(seed, height, rough) {
+    const r = random(seed); let pts = [r() * .4, .5 + r() * .5, r() * .5, .6 + r() * .4, r() * .5];
+    for (let amp = .34, i = 0; i < 5; i++, amp *= rough)
+      pts = pts.flatMap((p, k) => k < pts.length - 1 ? [p, (p + pts[k + 1]) / 2 + (r() - .5) * amp] : [p]);
+    return pts.map(p => p * height);
+  }
+
+  function mountains(c, seed, height, base, top, foot, snow) {
+    const pts = ridge(seed, height, .56), step = w / (pts.length - 1), at = i => [i * step, base - pts[i]];
+    c.beginPath(); c.moveTo(0, base + 2); pts.forEach((_, i) => c.lineTo(...at(i))); c.lineTo(w, base + 2); c.closePath();
+    c.fillStyle = fade(c, 0, base - height, 0, base, [[0, top], [1, foot]]); c.fill();
+    c.save(); c.clip();
+    // Lit slopes: from each summit down its right side
+    for (let i = 1; i < pts.length - 1; i++) {
+      if (pts[i] < pts[i - 1] || pts[i] <= pts[i + 1]) continue;
+      let j = i; while (j < pts.length - 1 && pts[j + 1] < pts[j]) j++;
+      const [x, y] = at(i), [x2, y2] = at(j), drop = (y2 - y) * 1.5;
+      if (y2 - y < height * .16) continue;
+      c.beginPath(); c.moveTo(x, y); for (let k = i + 1; k <= j; k++) c.lineTo(...at(k));
+      c.quadraticCurveTo(x + (x2 - x) * .42, y + drop * .82, x + (x2 - x) * .10, y + drop); c.quadraticCurveTo(x - step * .1, y + drop * .5, x, y); c.closePath();
+      c.fillStyle = fade(c, 0, y, 0, y + drop, [[0, snow], [1, "rgba(150,215,205,0)"]]); c.fill();
+    }
+    c.restore();
+  }
+
+  function paint() {
+    const box = hero.getBoundingClientRect(), narrow = box.width < 760;
+    w = Math.round(box.width); h = Math.round(box.height); scale = Math.min(devicePixelRatio || 1, 2);
+    for (const cv of [sky, lights]) { cv.width = w * scale; cv.height = h * scale; }
+    horizon = narrow ? h - 236 : h * .70;
+    const c = sky.getContext("2d"), r = random(11);
+    c.scale(scale, scale);
+
+    c.fillStyle = fade(c, 0, 0, 0, horizon, [[0, "#04070C"], [.5, "#07131B"], [.85, "#0C2A30"], [1, "#174445"]]);
+    c.fillRect(0, 0, w, h);
+
+    // Stars, with a denser diagonal band
+    const star = (x, y, size, a) => { c.globalAlpha = a; c.fillStyle = r() > .82 ? "#CFE4FF" : "#FFFFFF"; c.beginPath(); c.arc(x, y, size, 0, 7); c.fill(); };
+    for (let i = 0; i < w * horizon / 2600; i++) star(r() * w, r() ** 1.25 * horizon, .35 + r() ** 5 * 1.25, .2 + r() * .7);
+    for (let i = 0; i < w * horizon / 1500; i++) {
+      const t = r(), spread = (r() + r() + r() - 1.5) * horizon * .3;
+      star(w * (.35 + t * .7) + spread * .4, horizon * (.95 - t * 1.05) + spread, .3 + r() * .4, .08 + r() * .3);
+    }
+    c.globalAlpha = 1;
+
+    // Aurora: many thin vertical rays along a slow curve
+    c.globalCompositeOperation = "lighter";
+    for (const [y, amp, tall, phase, color, strength] of [
+      [.80, .07, .62, .4, "104,232,176", .155], [.66, .09, .56, 2.3, "86,214,190", .115], [.90, .05, .40, 4.4, "150,240,180", .12]]) {
+      for (let x = -4; x < w + 4; x += 2) {
+        const t = x / w, bend = Math.sin(t * 4.2 + phase) * amp + Math.sin(t * 11 + phase * 2) * amp * .32;
+        const ray = .5 + .28 * Math.sin(x * .021 + phase) + .22 * Math.sin(x * .083 + phase * 3) + (r() - .5) * .04;
+        const bottom = horizon * (y + bend), rise = horizon * tall * (.45 + .55 * ray);
+        const side = narrow ? .8 : clamp((t - .2) / .42, .12, 1), a = strength * side * (.35 + .65 * ray);
+        c.fillStyle = fade(c, 0, bottom, 0, bottom - rise, [[0, `rgba(${color},0)`], [.1, `rgba(${color},${a})`], [.4, `rgba(${color},${a * .45})`], [1, `rgba(${color},0)`]]);
+        c.fillRect(x, bottom - rise, 2, rise);
+      }
+    }
+    c.globalCompositeOperation = "source-over";
+
+    const peak = narrow ? 92 : Math.min(190, h * .25);
+    mountains(c, 29, peak, horizon, "#1C4B4E", "#12363B", "rgba(196,240,228,.34)");
+    mountains(c, 83, peak * .62, horizon, "#113238", "#0B2329", "rgba(170,226,212,.26)");
+
+    // Frozen lake: a soft mirror of the sky
+    const lake = h - horizon;
+    c.save(); c.beginPath(); c.rect(0, horizon, w, lake); c.clip();
+    c.fillStyle = "#081A20"; c.fillRect(0, horizon, w, lake);
+    c.globalAlpha = .5; c.translate(0, horizon * 2); c.scale(1, -1);
+    c.drawImage(sky, 0, (horizon - lake) * scale, w * scale, lake * scale, 0, horizon - lake, w, lake);
+    c.restore();
+    for (let i = 0; i < 46; i++) { const y = horizon + r() ** 1.6 * lake * .6; c.fillStyle = `rgba(190,240,228,${.03 + r() * .07})`; c.fillRect(r() * w, y, 40 + r() * w * .22, 1); }
+
+    // A lit tent on the far shore
+    const tx = w * (narrow ? .2 : .585), ty = horizon + (narrow ? 9 : 14), s = narrow ? 11 : 17;
+    let glow = c.createRadialGradient(tx, ty - s * .5, 0, tx, ty - s * .5, s * 5);
+    glow.addColorStop(0, "rgba(255,184,108,.42)"); glow.addColorStop(1, "rgba(255,184,108,0)");
+    c.fillStyle = glow; c.fillRect(tx - s * 5, ty - s * 6, s * 10, s * 11);
+    c.fillStyle = fade(c, 0, ty - s * 1.3, 0, ty, [[0, "#E08A3C"], [1, "#FFD59A"]]); c.beginPath(); c.moveTo(tx - s * 1.25, ty); c.quadraticCurveTo(tx - s * .4, ty - s * .8, tx, ty - s * 1.35); c.quadraticCurveTo(tx + s * .4, ty - s * .8, tx + s * 1.25, ty); c.fill();
+    c.fillStyle = "#FFF1D6"; c.beginPath(); c.moveTo(tx - s * .3, ty); c.lineTo(tx, ty - s * .95); c.lineTo(tx + s * .3, ty); c.fill();
+
+    // Snow bank in front, where the dish stands
+    const bank = narrow ? h - 168 : h * .83;
+    c.beginPath(); c.moveTo(0, bank + 50); c.bezierCurveTo(w * .28, bank + 34, w * .46, bank + 26, w * .62, bank + 4); c.bezierCurveTo(w * .76, bank - 16, w * .9, bank - 12, w, bank + 2); c.lineTo(w, h); c.lineTo(0, h); c.closePath();
+    c.fillStyle = fade(c, 0, bank - 12, 0, h, [[0, "#3A6A6C"], [.22, "#1D4248"], [1, "#081419"]]); c.fill();
+    c.strokeStyle = "rgba(205,248,232,.42)"; c.lineWidth = 1.2; c.stroke();
+
+    twinkles = Array.from({ length: narrow ? 14 : 30 }, () => [r() * w, r() * horizon * .62, .7 + r() * .7, r() * 6.3]);
+    frame(0);
+  }
+
+  // A line of satellites crossing the sky, and a few twinkling stars
+  function frame(time) {
+    const c = lights.getContext("2d"), t = (time / 46000 + .55) % 1;
+    c.setTransform(scale, 0, 0, scale, 0, 0); c.clearRect(0, 0, w, h);
+    for (const [x, y, size, phase] of twinkles) { c.globalAlpha = .45 + .45 * Math.sin(time / 900 + phase); c.fillStyle = "#fff"; c.beginPath(); c.arc(x, y, size, 0, 7); c.fill(); }
+    const slope = -horizon * .5 / w;
+    for (let i = 0; i < 16; i++) {
+      const x = t * (w + 700) - 200 - i * 21, y = horizon * .62 + slope * x;
+      c.globalAlpha = .95 - i * .05; c.fillStyle = "#EFFFF8"; c.beginPath(); c.arc(x, y, 1.35, 0, 7); c.fill();
+    }
+    c.globalAlpha = 1;
+  }
+
+  let visible = true, last = 0;
+  function loop(time) {
+    if (!visible || calm.matches || document.hidden) { last = -1; return; }
+    if (time - last > 40) { last = time; frame(time); }
+    requestAnimationFrame(loop);
+  }
+  const start = () => { if (last === -1 && visible && !calm.matches && !document.hidden) { last = 0; requestAnimationFrame(loop); } };
+
+  let wait;
+  const resized = new ResizeObserver(() => { if (Math.abs(hero.clientWidth - w) + Math.abs(hero.clientHeight - h) > 2) { clearTimeout(wait); wait = setTimeout(paint, 80); } });
+  const watched = new IntersectionObserver(([e]) => { visible = e.isIntersecting; start(); });
+  requestAnimationFrame(() => { paint(); resized.observe(hero); watched.observe(hero); requestAnimationFrame(loop); });
+  document.addEventListener("visibilitychange", start);
+}
+</script>
+</body>
+</html>
