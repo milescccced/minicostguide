@@ -12,10 +12,9 @@ const SETTINGS = {
 
   // Your details
   siteName:     "Mini Cost Guide",           // working name, change it if you like
+  // The only outside link on the site. Every order button uses it.
   referralLink: "https://starlink.com?referral=RC-DF-18679395-34239-15",
 
-  // Same referral code, with the Tesla Holiday Offer added. Used until teslaOfferEnds.
-  teslaLink:    "https://starlink.com/roam?promoCode=6a577c9c-e8e4-472f-9491-528fff4a474d&referral=RC-DF-18679395-34239-15",
   // Left in [brackets], these two stay hidden on the page
   runBy:        "[MY NAME OR BUSINESS]",
   contactEmail: "[MY EMAIL]",
@@ -34,7 +33,7 @@ const SETTINGS = {
   // page and the math. If an offer is extended, move its date forward.
   // Leave a date blank ("") to remove that offer now.
   rewardEnds:     "2026-12-26",
-  teslaOfferEnds: "2026-12-31",
+  teslaOfferEnds: "",             // Blank: the referral link does not carry this offer
   timeZone:       "America/Los_Angeles"
 
 };
@@ -87,7 +86,7 @@ h1, h2, h3 {
   color: var(--ink); text-wrap: balance;
   font-family: Inter, "Inter Variable", -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
-h1 { font-weight: 600; font-size: clamp(35px, 5.2vw, 64px); line-height: 1.02; letter-spacing: -0.035em; }
+h1 { font-weight: 600; font-size: clamp(35px, 4.5vw, 56px); line-height: 1.04; letter-spacing: -0.035em; }
 h1 span { display: inline-block; }
 h1 span span { white-space: nowrap; }
 h2 { font-weight: 600; font-size: clamp(29px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.026em; }
@@ -146,19 +145,35 @@ nav a:hover { color: var(--accent); }
 #lights { z-index: -2; }
 #intro::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(4, 8, 11, .84) 0, rgba(4, 8, 11, .62) 42%, rgba(4, 8, 11, 0) 70%); }
 #intro::after { content: ""; position: absolute; inset: auto 0 0; height: 84px; z-index: -1; background: linear-gradient(180deg, rgba(5, 8, 11, 0), var(--bg)); }
-#intro .wrap { min-height: min(740px, 100svh - 100px); padding-block: 56px 158px; display: flex; flex-direction: column; justify-content: center; position: relative; }
-.lead { max-width: 690px; }
+#intro .wrap { min-height: min(740px, 100svh - 100px); padding-block: 72px 140px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 456px); column-gap: 56px; align-content: center; position: relative; }
+.lead { max-width: 690px; align-self: end; }
+.go { align-self: start; }
 #summary { margin-top: 24px; font-size: 21px; line-height: 1.5; color: #E2EAEC; max-width: 29em; }
 #hero-cta { margin-top: 28px; }
 .meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 4px 24px; }
 #intro .small { color: #B7C5CB; }
-.dish { position: absolute; right: 0; bottom: 104px; width: clamp(280px, 33vw, 420px); z-index: -1; }
+/* The full rundown, beside the headline */
+.rundown { grid-column: 2; grid-row: 1 / span 2; align-self: center; position: relative; padding: 26px 30px 24px; }
+.rundown h2 { font-size: 25px; letter-spacing: -0.02em; }
+.rundown h2 + p { margin-top: 2px; }
+.dish { position: absolute; right: 24px; top: -46px; width: 156px; }
+.rundown table { margin-top: 14px; }
+.rundown th, .rundown td { padding: 9px 0; line-height: 1.45; }
+.rundown th .small { margin-left: 8px; display: inline-block; }
+.rundown td { text-align: right; white-space: nowrap; padding-left: 16px; }
+.rundown .sub th, .rundown .sub td { font-weight: 600; border-bottom-color: var(--control); }
+.rundown .back .val { color: var(--accent); }
+.rundown .total th, .rundown .total td { padding-block: 12px 4px; vertical-align: middle; }
+.rundown .total th { font-size: 19px; }
+.rundown .total .val { font-size: 40px; }
+#rundown-note { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
 
 /* Fact strip, laid over the foot of the scene */
 #facts { position: relative; z-index: 1; margin-top: -84px; row-gap: 28px; padding: 26px 32px 28px; align-items: start; }
-#facts dt { font-size: 15px; color: var(--muted); }
-#facts dd { font-size: 27px; font-weight: 600; line-height: 1.3; letter-spacing: -0.02em; margin-top: 4px; color: var(--ink); }
-#facts dd + dd { font-size: 15px; font-weight: 400; line-height: 1.5; letter-spacing: 0; color: var(--muted); }
+#facts { list-style: none; }
+#facts strong { display: block; font-size: 18px; line-height: 1.4; }
+#facts p { margin-top: 6px; font-size: 15px; line-height: 1.5; color: var(--muted); }
+#facts b { display: block; font-size: 15px; font-weight: 600; color: var(--accent); }
 
 /* Sections */
 section { padding-block: 104px; }
@@ -166,23 +181,15 @@ section { padding-block: 104px; }
 #steps, #faq { border-top: 1px solid var(--line); }
 #who { background: #080D11; border-block: 1px solid var(--line); }
 
-/* Cost table. Column edges match the panel's grid. */
+/* Cost section and rundown table */
 #cost-panel { margin-top: 44px; display: grid; gap: 24px; }
-.sheet { overflow-x: clip; }
 .notice { border: 1px solid var(--control); border-radius: 12px; padding: 14px 18px; margin-top: 32px; color: var(--ink); }
-table { width: calc(100% + var(--gap)); border-collapse: collapse; table-layout: fixed; }
-th, td { padding: 15px var(--gap) 15px 0; text-align: left; vertical-align: baseline; font-weight: 400; border-bottom: 1px solid var(--line); }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: baseline; font-weight: 400; border-bottom: 1px solid var(--line); }
 tbody th, .val { color: var(--ink); }
-.val.muted { color: var(--muted); }
-thead th { font-weight: 600; text-align: right; color: var(--ink); font-size: 19px; }
-thead th, thead td { border-bottom-color: var(--control); padding-top: 0; }
-.cell { display: flex; justify-content: space-between; align-items: baseline; gap: 2px 16px; }
-.cell .val { margin-left: auto; text-align: right; white-space: nowrap; }
-.cell .small { white-space: nowrap; }
 .total th, .total td { font-weight: 600; border-top: 1px solid var(--control); border-bottom: 0; padding-block: 20px 8px; }
 .total .val { font-size: 34px; line-height: 1.2; letter-spacing: -0.025em; color: var(--accent); }
-.total .small { font-weight: 400; }
-.actions { margin-top: 20px; padding-top: 28px; border-top: 1px solid var(--line); row-gap: 32px; }
+.actions { row-gap: 32px; }
 .actions div > p + * { margin-top: 12px; }
 
 /* Running total chart */
@@ -282,14 +289,18 @@ footer h2 { font-size: 16px; letter-spacing: 0; margin-bottom: 8px; }
 footer a { overflow-wrap: anywhere; }
 
 @media (min-width: 760px) {
+  #who.one .glass { grid-column: 1 / -1; }
+  .one .checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .cards:has(li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   #steps h2, #faq h2, #disclosure h2 { position: sticky; top: 108px; align-self: start; }
 }
 @media (max-width: 960px) {
   footer .c3 { grid-column: span 6; }
   .running > * { grid-column: 1 / -1; }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cell { flex-direction: column-reverse; align-items: flex-end; }
-  .cell .small { text-align: right; white-space: normal; }
+  #intro .wrap { column-gap: 32px; grid-template-columns: minmax(0, 1fr) minmax(0, 400px); }
+  .rundown { padding-inline: 24px; }
+  #facts .c3 { grid-column: span 6; }
   .actions > .c4:first-child { grid-column: 1 / -1; }
   .actions > .c4 { grid-column: span 6; }
 }
@@ -301,20 +312,19 @@ footer a { overflow-wrap: anywhere; }
   section { padding-block: 72px; }
   .glass { padding: 22px 20px; border-radius: 16px; }
   #intro::before { background: linear-gradient(180deg, rgba(4, 8, 11, .62) 0, rgba(4, 8, 11, .62) 56%, rgba(4, 8, 11, 0) 78%); }
-  #intro .wrap { min-height: 0; padding-block: 48px 372px; }
+  #intro .wrap { min-height: 0; padding-block: 40px 104px; display: block; }
+  .rundown { margin-top: 62px; padding: 22px 20px 20px; }
+  .rundown h2 { font-size: 23px; }
+  .rundown th .small { margin-left: 6px; }
   #summary { font-size: 19px; }
-  .dish { right: 4px; bottom: 92px; width: 236px; }
+  .dish { right: 12px; top: -48px; width: 132px; }
   #facts { margin-top: -62px; padding: 22px 20px; }
   #facts .c3 { grid-column: span 6; }
-  #facts dd { font-size: 23px; }
   h2 + *, .c4 + .c8 { margin-top: 24px; }
   #who h2, #risks h2 { margin-bottom: 4px; }
   #who .glass + .glass { margin-top: 20px; }
   .cards { margin-top: 24px; }
 
-  table { width: 100%; }
-  col:first-child { width: 42%; }
-  th, td { padding-right: 0; }
   .running { row-gap: 20px; }
   .btn { width: 100%; }
 }
@@ -324,6 +334,7 @@ footer a { overflow-wrap: anywhere; }
   nav { width: 100%; justify-content: space-between; gap: 6px; }
   footer .c3 { grid-column: 1 / -1; }
   .panel li { column-gap: 14px; }
+  #facts .c3 { grid-column: 1 / -1; }
   .btn { padding-inline: 14px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
@@ -360,6 +371,31 @@ footer a { overflow-wrap: anywhere; }
       <div class="lead">
         <h1>Starlink Mini: <span>the full <span>two-month</span> cost</span></h1>
         <p id="summary"></p>
+      </div>
+      <div class="rundown glass">
+        <svg class="dish" viewBox="4 56 432 284" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="d-face" x1=".1" y1="0" x2=".75" y2="1"><stop stop-color="#F7FBFB"/><stop offset=".5" stop-color="#DCE7E8"/><stop offset="1" stop-color="#9DB3B8"/></linearGradient>
+            <linearGradient id="d-glow" x1="1" y1="0" x2=".3" y2=".7"><stop stop-color="#7FE0B2" stop-opacity=".5"/><stop offset="1" stop-color="#7FE0B2" stop-opacity="0"/></linearGradient>
+            <linearGradient id="d-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8FA5AB"/><stop offset="1" stop-color="#42565D"/></linearGradient>
+            <linearGradient id="d-leg" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4C6168"/><stop offset=".6" stop-color="#A9BCC1"/><stop offset="1" stop-color="#5C7178"/></linearGradient>
+            <radialGradient id="d-shade"><stop stop-color="#02070A" stop-opacity=".72"/><stop offset="1" stop-color="#02070A" stop-opacity="0"/></radialGradient>
+          </defs>
+          <ellipse cx="222" cy="316" rx="212" ry="22" fill="url(#d-shade)"/>
+          <path d="M304 128 366 305q4 7 11 4t4-10L320 122z" fill="url(#d-leg)"/>
+          <rect x="346" y="308" width="58" height="6" rx="3" fill="#7F959B"/>
+          <rect width="246" height="228" rx="19" transform="matrix(.96 -.07 -.26 .95 113 92)" fill="url(#d-side)"/>
+          <rect width="246" height="228" rx="19" transform="matrix(.96 -.07 -.26 .95 99 83)" fill="url(#d-face)"/>
+          <rect width="246" height="228" rx="19" transform="matrix(.96 -.07 -.26 .95 99 83)" fill="url(#d-glow)"/>
+          <rect x=".8" y=".8" width="244.400" height="226.400" rx="18" transform="matrix(.96 -.07 -.26 .95 99 83)" stroke="#fff" stroke-opacity=".75" stroke-width="1.400"/>
+          <rect x="12" y="12" width="222" height="204" rx="11" transform="matrix(.96 -.07 -.26 .95 99 83)" stroke="#6F868D" stroke-opacity=".45" stroke-width="1.200"/>
+        </svg>
+        <h2>The full rundown</h2>
+        <p class="small" id="rundown-for"></p>
+        <div id="rundown"></div>
+        <p class="small" id="rundown-note"></p>
+      </div>
+      <div class="lead go">
         <div id="hero-cta"></div>
         <div class="meta small">
           <p>Last updated <time id="updated"></time></p>
@@ -367,27 +403,10 @@ footer a { overflow-wrap: anywhere; }
         </div>
         <noscript><p class="notice">This page needs JavaScript to keep its prices and offer dates current.</p></noscript>
       </div>
-      <svg class="dish" viewBox="4 56 432 284" fill="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="d-face" x1=".1" y1="0" x2=".75" y2="1"><stop stop-color="#F7FBFB"/><stop offset=".5" stop-color="#DCE7E8"/><stop offset="1" stop-color="#9DB3B8"/></linearGradient>
-          <linearGradient id="d-glow" x1="1" y1="0" x2=".3" y2=".7"><stop stop-color="#7FE0B2" stop-opacity=".5"/><stop offset="1" stop-color="#7FE0B2" stop-opacity="0"/></linearGradient>
-          <linearGradient id="d-side" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8FA5AB"/><stop offset="1" stop-color="#42565D"/></linearGradient>
-          <linearGradient id="d-leg" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4C6168"/><stop offset=".6" stop-color="#A9BCC1"/><stop offset="1" stop-color="#5C7178"/></linearGradient>
-          <radialGradient id="d-shade"><stop stop-color="#02070A" stop-opacity=".72"/><stop offset="1" stop-color="#02070A" stop-opacity="0"/></radialGradient>
-        </defs>
-        <ellipse cx="222" cy="316" rx="212" ry="22" fill="url(#d-shade)"/>
-        <path d="M304 128 366 305q4 7 11 4t4-10L320 122z" fill="url(#d-leg)"/>
-        <rect x="346" y="308" width="58" height="6" rx="3" fill="#7F959B"/>
-        <rect width="246" height="228" rx="19" transform="matrix(.96 -.07 -.26 .95 113 92)" fill="url(#d-side)"/>
-        <rect width="246" height="228" rx="19" transform="matrix(.96 -.07 -.26 .95 99 83)" fill="url(#d-face)"/>
-        <rect width="246" height="228" rx="19" transform="matrix(.96 -.07 -.26 .95 99 83)" fill="url(#d-glow)"/>
-        <rect x=".8" y=".8" width="244.400" height="226.400" rx="18" transform="matrix(.96 -.07 -.26 .95 99 83)" stroke="#fff" stroke-opacity=".75" stroke-width="1.400"/>
-        <rect x="12" y="12" width="222" height="204" rx="11" transform="matrix(.96 -.07 -.26 .95 99 83)" stroke="#6F868D" stroke-opacity=".45" stroke-width="1.200"/>
-      </svg>
     </div>
   </section>
 
-  <div class="wrap"><dl class="grid glass" id="facts" aria-label="At a glance"></dl></div>
+  <div class="wrap"><ol class="grid glass" id="facts" aria-label="How to order, in short"></ol></div>
 
   <section id="cost" aria-labelledby="cost-h">
     <div class="wrap">
@@ -491,11 +510,10 @@ footer a { overflow-wrap: anywhere; }
   };
 
   const ready = link => /^https:\/\//i.test(link);
-  for (const name of ["referralLink", "teslaLink"])
-    if (!ready(S[name])) console.warn(`SETTINGS.${name} is not set, so its order buttons do nothing yet.`);
+  if (!ready(S.referralLink)) console.warn("SETTINGS.referralLink is not set, so the order buttons do nothing yet.");
 
-  const orderButton = forTesla => {
-    const link = forTesla ? S.teslaLink : S.referralLink;
+  const orderButton = () => {
+    const link = S.referralLink;
     return `
     <a class="btn" rel="sponsored nofollow noopener" ${ready(link) ? `href="${esc(link)}" target="_blank"` : 'role="link" aria-disabled="true"'}>
       View the offer on Starlink.com${ICONS.out}<span class="sr">(opens in a new tab)</span></a>
@@ -545,59 +563,54 @@ footer a { overflow-wrap: anywhere; }
     const cols = [tesla ? T : N];
     const total = usd(cols[0].total);
 
-    const TERMS = '<a href="https://starlink.com/support/article/35695274-fd04-4e61-7688-26d7698c1252" target="_blank" rel="noopener">See Starlink\u2019s offer terms<span class="sr"> (opens in a new tab)</span></a>.';
 
     /* Intro */
     $("summary").textContent = `A Starlink Mini${tesla ? ", car adapter" : ""} and two months of service come to ${total} before tax${reward ? " for new Starlink customers" : ""}. ` + (reward
       ? `That figure counts a ${back} reward that is paid later, not at checkout.`
       : "This page shows how that figure is built and how to place the order.");
 
-    const mainOrder = orderButton(tesla);
+    const mainOrder = orderButton();
     $("hero-cta").innerHTML = mainOrder;
     $("order-text").textContent = `At checkout it should be ${usd(due)} before tax, ${tesla ? "with the car adapter shown as free" : "without a paid adapter"}.`;
     $("order-cta").innerHTML = mainOrder;
 
+    /* The full rundown. Lines: [label, note, amount, row class] */
+    const c0 = cols[0];
+    $("rundown-for").textContent = reward ? "For new Starlink customers" : "Mini and two months of service";
+    $("rundown").innerHTML = `<table>
+      <caption class="sr">Two-month cost of a Starlink Mini in U.S. dollars before tax</caption>
+      <tbody>${[
+        ["Starlink Mini", "one-time payment", usd(S.mini)],
+        ["Shipping", "", usd(S.shipping)],
+        ["You pay at checkout", "", usd(due), "sub"],
+        c0 === T && ["Car adapter", "with Roam Unlimited", "Free"],
+        ["Month 1", c0 === T ? "Roam Unlimited" : "Roam 100GB", c0 === T ? "Free" : usd(c0.first)],
+        ["Month 2", "Roam 100GB", usd(S.roam100)],
+        reward && ["Reward", "after two billing cycles", usd(-S.reward), "back"],
+        ["Final cost", "", total, "total"]
+      ].filter(Boolean).map(([label, note, amount, cls = ""]) =>
+        `<tr class="${cls}"><th scope="row">${label}${note ? ` <span class="small">${note}</span>` : ""}</th><td><span class="val">${amount}</span></td></tr>`).join("")}
+      </tbody></table>`;
+    $("rundown-note").textContent = `Before tax. ${c0 === T ? "" : "The optional car adapter is not included. "}${reward ? `The ${back} offer is scheduled to end ${longDate(S.rewardEnds)}.` : `Prices checked ${longDate(S.lastUpdated)}.`}`;
+
+    /* How to order, in short */
     $("facts").innerHTML = [
-      ["Final cost", usd(cols[0].total), "After two months, before tax"],
-      ["Due at checkout", usd(due), "Mini and shipping, before tax"],
-      ["Monthly service", usd(S.roam100), tesla ? "Roam 100GB, from month two" : "Roam 100GB"],
-      reward ? ["Reward", back, "New customers, after two full billing months"] : ["Mini", usd(S.mini), "One-time payment"]
-    ].map(([k, v, note]) => `<div class="c3"><dt>${k}</dt><dd>${v}</dd><dd>${note}</dd></div>`).join("");
+      ["Open our link.", `${reward ? `Look for the ${back} message, then choose` : "Choose"} Get Started under On the Go.`],
+      [c0 === T ? "Pick One-Time Payment, Roam Unlimited and Car Adapter." : "Pick One-Time Payment and Roam 100GB.", `You pay ${usd(due)} before tax at checkout.`],
+      reward ? ["Choose cash.", "After you order, set Reward Method to Cash and connect Stripe."] : ["Check the total.", "Compare it with this page before you pay."],
+      reward ? ["Keep service on for two billing cycles.", `The ${back} comes after that, and then you can cancel.`] : ["Cancel when you like.", "You keep the Mini."]
+    ].map(([lead, text], i) => `<li class="c3"><b>Step ${i + 1}</b><strong>${lead}</strong><p>${text}</p></li>`).join("");
 
     /* What it costs */
     $("cost-h").textContent = reward ? "What the Starlink Mini deal costs" : "What the Starlink Mini costs";
     $("cost-note").textContent = reward
       ? `New Starlink customers who order through a referral link can get ${back} back after two full billing months. ${tesla ? "With the free month and free car adapter from the Tesla Holiday Offer, the" : "The"} Mini plus two months of service then comes to ${total}.`
       : "These are the costs of the Mini plus two months of service, in U.S. dollars.";
-    $("ended").hidden = reward && tesla;
-
-    // Rows: [label, column => [value, note, muted], row class]
-    const rows = [
-      ["Starlink Mini", () => [usd(S.mini)]],
-      ["Shipping", () => [usd(S.shipping)]],
-      ["Car adapter", c => c === T ? ["Free", "With Roam Unlimited"] : ["Not included", "", true]],
-      ["Month 1", c => c === T ? ["Free", "Roam Unlimited"] : [usd(c.first), "Roam 100GB"]],
-      ["Month 2", () => [usd(S.roam100), "Roam 100GB"]],
-      reward && ["Cash back", () => [usd(-S.reward), "Paid later"]],
-      ["Final cost", c => [usd(c.total), ""], "total"]
-    ].filter(Boolean);
-
-    const table = `
-      <table>
-        <caption class="sr">Two-month cost of a Starlink Mini in U.S. dollars before tax, by type of buyer</caption>
-        <colgroup><col>${cols.map(c => `<col data-col="${c.id}">`).join("")}</colgroup>
-        <thead><tr><td class="muted">U.S. prices before tax</td>${cols.map(c => `<th scope="col" data-col="${c.id}">${c.label}</th>`).join("")}</tr></thead>
-        <tbody>${rows.map(([label, cell, cls = ""]) => `
-          <tr class="${cls}"><th scope="row">${label}</th>${cols.map(c => {
-            const [val, note, muted] = cell(c);
-            return `<td data-col="${c.id}"><div class="cell">${note ? `<span class="small">${note}</span>` : ""}<span class="val${muted ? " muted" : ""}">${val}</span></div></td>`;
-          }).join("")}</tr>`).join("")}
-        </tbody>
-      </table>`;
+    $("ended").hidden = reward && (tesla || !S.teslaOfferEnds);
 
     const actions = `
       <div class="grid actions">
-        <p class="c4 small">${tesla ? `The ${total} includes the car adapter. The free month and adapter come from the Tesla Holiday Offer. ${TERMS}` : `The ${total} does not include the optional car adapter.`} Prices were checked on ${longDate(S.lastUpdated)}, and can change.</p>
+        <p class="c4 small">${tesla ? `The ${total} includes the car adapter. The free month and adapter come from the Tesla Holiday Offer.` : `The ${total} does not include the optional car adapter.`} Prices were checked on ${longDate(S.lastUpdated)}, and can change.</p>
         ${cols.map(c => `
           <div class="c4" data-col="${c.id}">
             <p>Due at checkout: <strong>${usd(due)}</strong></p>
@@ -645,14 +658,14 @@ footer a { overflow-wrap: anywhere; }
         ${cols.map(chart).join("")}
       </div></div>`;
 
-    $("cost-panel").innerHTML = `<div class="glass"><div class="sheet">${table}</div>${actions}</div>` + running;
+    $("cost-panel").innerHTML = `${running}<div class="glass">${actions}</div>`;
 
     /* How to order. Steps: [lead, text, extra] */
     $("steps-h").textContent = reward ? `How to order and get your ${back}` : "How to order";
     const missed = "If it isn\u2019t there, try the link in a private browsing window.";
     const ordering = c => [
       c === T
-        ? ["Open Starlink with our link.", `${reward ? `Look for the ${back} message. ${missed} Then choose` : "Choose"} Get Started under On the Go.`, `<div class="do">${orderButton(true)}</div>`]
+        ? ["Open Starlink with our link.", `${reward ? `Look for the ${back} message. ${missed} Then choose` : "Choose"} Get Started under On the Go.`, `<div class="do">${orderButton()}</div>`]
         : ["Open Starlink with our referral link.", `${reward ? `Look for the ${back} message. ${missed} Then choose` : "Check the current offer on the order page, then choose"} Get Started under On the Go.`, `<div class="do">${orderButton()}</div>`],
       c === T
         ? ["Check the offers, then pick One-Time Payment.", `Make sure the page shows the Tesla Holiday Offer${reward ? ` and the ${back} message. The ${total} total needs both` : ""}.`]
@@ -677,6 +690,7 @@ footer a { overflow-wrap: anywhere; }
     /* Who qualifies */
     const checks = items => `<ul class="list checks">${items.map(t => `<li>${ICONS.check}<span>${t}</span></li>`).join("")}</ul>`;
     $("who").hidden = $("nav-who").hidden = !(reward || tesla);
+    $("who").classList.toggle("one", reward !== tesla);
     $("who-reward").hidden = !reward;
     $("who-reward").innerHTML = reward ? `<h3>For the ${back}</h3>` + checks([
       "You are a new Starlink customer.",
@@ -689,7 +703,7 @@ footer a { overflow-wrap: anywhere; }
       `You order by ${longDate(S.teslaOfferEnds)}, or before supplies run out.`,
       "You choose Roam Unlimited if you want the free adapter. The free month works on any Roam plan.",
       "You order one Mini. The limit is one per customer."
-    ]) + `<p class="small">${TERMS}</p>` : "";
+    ]) : "";
 
     /* What can cost you the reward */
     $("risks").hidden = !reward;
