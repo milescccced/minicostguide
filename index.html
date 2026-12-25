@@ -12,8 +12,10 @@ const SETTINGS = {
 
   // Your details
   siteName:     "Mini Cost Guide",           // working name, change it if you like
-  // The only outside link on the site. Every order button uses it.
-  referralLink: "https://starlink.com?referral=RC-DF-18679395-34239-15",
+  // Every order button uses one link, always with this referral code.
+  // freeMonthLink adds the free month and is used until teslaOfferEnds. Then referralLink takes over.
+  referralLink:  "https://starlink.com?referral=RC-DF-18679395-34239-15",
+  freeMonthLink: "https://starlink.com/roam?promoCode=6a577c9c-e8e4-472f-9491-528fff4a474d&referral=RC-DF-18679395-34239-15",
 
   // Left in [brackets], these two stay hidden on the page
   runBy:        "[MY NAME OR BUSINESS]",
@@ -33,7 +35,7 @@ const SETTINGS = {
   // page and the math. If an offer is extended, move its date forward.
   // Leave a date blank ("") to remove that offer now.
   rewardEnds:     "2026-12-26",
-  teslaOfferEnds: "",             // Blank: the referral link does not carry this offer
+  teslaOfferEnds: "2026-12-31",   // Free month and free car adapter
   timeZone:       "America/Los_Angeles"
 
 };
@@ -510,10 +512,11 @@ footer a { overflow-wrap: anywhere; }
   };
 
   const ready = link => /^https:\/\//i.test(link);
-  if (!ready(S.referralLink)) console.warn("SETTINGS.referralLink is not set, so the order buttons do nothing yet.");
+  for (const name of ["referralLink", "freeMonthLink"])
+    if (!ready(S[name])) console.warn(`SETTINGS.${name} is not set, so its order buttons do nothing yet.`);
 
   const orderButton = () => {
-    const link = S.referralLink;
+    const link = offers().tesla ? S.freeMonthLink : S.referralLink;
     return `
     <a class="btn" rel="sponsored nofollow noopener" ${ready(link) ? `href="${esc(link)}" target="_blank"` : 'role="link" aria-disabled="true"'}>
       View the offer on Starlink.com${ICONS.out}<span class="sr">(opens in a new tab)</span></a>
@@ -583,21 +586,23 @@ footer a { overflow-wrap: anywhere; }
         ["Starlink Mini", "one-time payment", usd(S.mini)],
         ["Shipping", "", usd(S.shipping)],
         ["You pay at checkout", "", usd(due), "sub"],
-        c0 === T && ["Car adapter", "with Roam Unlimited", "Free"],
-        ["Month 1", c0 === T ? "Roam Unlimited" : "Roam 100GB", c0 === T ? "Free" : usd(c0.first)],
+        c0 === T && ["Car adapter", "Roam Unlimited", "Free", "back"],
+        ["Month 1", c0 === T ? "Roam Unlimited" : "Roam 100GB", c0 === T ? "Free" : usd(c0.first), c0 === T ? "back" : ""],
         ["Month 2", "Roam 100GB", usd(S.roam100)],
         reward && ["Reward", "after two billing cycles", usd(-S.reward), "back"],
         ["Final cost", "", total, "total"]
       ].filter(Boolean).map(([label, note, amount, cls = ""]) =>
         `<tr class="${cls}"><th scope="row">${label}${note ? ` <span class="small">${note}</span>` : ""}</th><td><span class="val">${amount}</span></td></tr>`).join("")}
       </tbody></table>`;
-    $("rundown-note").textContent = `Before tax. ${c0 === T ? "" : "The optional car adapter is not included. "}${reward ? `The ${back} offer is scheduled to end ${longDate(S.rewardEnds)}.` : `Prices checked ${longDate(S.lastUpdated)}.`}`;
+    $("rundown-note").textContent = `Before tax. ${c0 === T ? "The free month and adapter come from the Tesla Holiday Offer. Starlink limits who can use it, so read its terms before you order. " : "The optional car adapter is not included. "}${reward ? `The ${back} offer is scheduled to end ${longDate(S.rewardEnds)}.` : `Prices checked ${longDate(S.lastUpdated)}.`}`;
 
     /* How to order, in short */
     $("facts").innerHTML = [
       ["Open our link.", `${reward ? `Look for the ${back} message, then choose` : "Choose"} Get Started under On the Go.`],
       [c0 === T ? "Pick One-Time Payment, Roam Unlimited and Car Adapter." : "Pick One-Time Payment and Roam 100GB.", `You pay ${usd(due)} before tax at checkout.`],
-      reward ? ["Choose cash.", "After you order, set Reward Method to Cash and connect Stripe."] : ["Check the total.", "Compare it with this page before you pay."],
+      reward ? c0 === T
+        ? ["Choose cash and switch plans.", "Set Reward Method to Cash and connect Stripe. Switch to Roam 100GB before the free month ends."]
+        : ["Choose cash.", "After you order, set Reward Method to Cash and connect Stripe."] : ["Check the total.", "Compare it with this page before you pay."],
       reward ? ["Keep service on for two billing cycles.", `The ${back} comes after that, and then you can cancel.`] : ["Cancel when you like.", "You keep the Mini."]
     ].map(([lead, text], i) => `<li class="c3"><b>Step ${i + 1}</b><strong>${lead}</strong><p>${text}</p></li>`).join("");
 
@@ -702,7 +707,8 @@ footer a { overflow-wrap: anywhere; }
     $("who-tesla").innerHTML = tesla ? "<h3>For the free month and free car adapter</h3>" + checks([
       `You order by ${longDate(S.teslaOfferEnds)}, or before supplies run out.`,
       "You choose Roam Unlimited if you want the free adapter. The free month works on any Roam plan.",
-      "You order one Mini. The limit is one per customer."
+      "You order one Mini. The limit is one per customer.",
+      "You meet Starlink\u2019s terms for this offer, which limit who can use it. Read them on starlink.com before you order."
     ]) : "";
 
     /* What can cost you the reward */
